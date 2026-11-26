@@ -1,0 +1,17 @@
+{
+  "title": "Ask the dolphin",
+  "type": "ask",
+  "requires": [
+    "/usr/bin/tiny"
+  ],
+  "run": "{dir}/ask-tiny",
+  "hint": "what is the capital of france",
+  "animation": "L1_Waves_128x50",
+  "deed": "ask_tiny",
+  "deeds": {
+    "ask_tiny": {
+      "group": "modules",
+      "xp": 2
+    }
+  }
+}

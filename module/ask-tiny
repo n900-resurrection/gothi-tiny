@@ -1,0 +1,10 @@
+#!/bin/sh
+# ask-tiny: puts the question of gothi ($GOTHI_INPUT) to TINY (a 367,000 weight network) and prints only the answer.
+# TINY in the plain mode (/P) prints a banner, then "> " and the answer, then a line "[N letters in S seconds]".
+# $GOTHI_TINY_CREATIVITY: 0 (the surest answer) to 9 (the freest), default 0.
+q=$(printf '%s' "${GOTHI_INPUT:-}" | tr '\n\r' '  ' | cut -c1-200)
+[ -n "$q" ] || { echo "Ask me something."; exit 0; }
+printf '%s\nquit\n' "$q" | /usr/bin/tiny /P "${GOTHI_TINY_CREATIVITY:-0}" 2>/dev/null | awk '
+    /^> / && !started { started = 1; sub(/^> +/, ""); if (length($0)) print; next }
+    started && (/^ *\[[0-9]+ letters/ || /^> *Goodbye/) { exit }
+    started { sub(/^ +/, ""); if (length($0)) print }'
